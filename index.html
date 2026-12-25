@@ -42,7 +42,8 @@ small{color:#52615a}
 @keyframes rise{0%{transform:translateY(5px);opacity:0}30%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
 .welcome b{font:700 18px ui-monospace,monospace;color:#1d7a4c;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#art i{animation:none}}
-</style></head><body>
+</style><script defer src="https://cloud.umami.is/script.js" data-website-id="37352fab-1315-4a49-8a20-b3c719eb1c0c" data-domains="mahir-labib-bhuiyan.github.io"></script>
+</head><body>
 <form id="form" onsubmit="return false">
 <h1>Cover page generator</h1><small>Department of CEP, SUST</small>
 <p class="credit">Created by Mahir Labib Bhuiyan, CEP-33rd</p>
@@ -110,6 +111,19 @@ if(prev>=0&&n>=prev)n++;
 try{localStorage.setItem('cep-sprite',n)}catch(e){}
 art.style.filter=`hue-rotate(${Math.floor(Math.random()*360)}deg)`;
 art.innerHTML=`<img src="${S[n].s}" alt="">`+S[n].b.map(([x,y,w,h,c],i)=>`<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:${c};animation-delay:${i*.35}s"></i>`).join('');
+})();
+</script>
+<script>
+/* Usage events. Never send names, registration or group numbers. */
+(()=>{
+const track=(n,d)=>window.umami?.track(n,d);
+const form=f;
+addEventListener('beforeprint',()=>{
+  const v=n=>form.elements[n].value.trim();
+  track('print',{type:v('type'),course:v('code'),experiment:v('expno'),session:v('session'),two_teachers:v('t2')?'yes':'no'});
+});
+document.getElementById('reset').addEventListener('click',()=>track('reset'));
+form.addEventListener('input',()=>track('started'),{once:true});
 })();
 </script>
 </body></html>
